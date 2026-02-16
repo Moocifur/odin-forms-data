@@ -1,0 +1,51 @@
+<!-- views/index.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+
+    <!-- Search Form -->
+    <h2>Search Users</h2>
+    <form action="/search" method="GET">
+        <label for="searchName">Name: </label>
+        <input type="text" name="name" id="searchName" placeholder="First or Last Name">
+
+        <label for="searchEmail">Email: </label>
+        <input type="email" name="email" id="serchEmail" placeholder="user@example.com">
+
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    <!-- User List -->
+    <h2>All Users</h2>
+    <ul>
+        <% if (locals.users) {%>
+            <% users.forEach(user => { %>
+                <li>
+                    <strong>ID:</strong> <%= user.id %><br>
+                    <strong>Name:</strong> <%= user.firstName %> <%= user.lastName %><br>
+                    <strong>Email:</strong> <%= user.email %><br>
+                    <% if (user.age) { %>
+                        <strong>Age:</strong> <%= user.age %><br>
+                    <% } %>
+                    <% if (user.bio) { %>
+                        <strong>Bio:</strong> <%= user.bio %><br>
+                    <% } %>
+                    <a href="/<%= user.id %>/update">Update</a>
+                    <form action="/<%= user.id %>/delete" method="POST" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Are you sure?');">Delete</button>
+                    </form>
+                </li>
+            <% }); %>
+        <% } %>
+    </ul>
+    <a href="/create"> Create a user</a>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!-- views/search.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+
+    <!-- Show what they searched for -->
+    <% if (searchName || searchEmail) { %>
+        <p>
+            Searched for:
+            <% if (searchName) { %>
+                <strong>Name: </strong> "<%= searchName %>"
+            <% } %>
+            <% if (searchName && searchEmail) { %>
+                <strong>Email: </strong> "<%= searchEmail %>"
+            <% } %>    
+        </p>
+    <% } %>
+
+    <!-- Display results -->
+    <h2>Results (<%= results.length %> found)</h2>
+
+    <% if (results.length === 0) { %>
+        <p>No users foubd matching your search</p>
+    <% } else { %>
+        <ul>
+            <% results.forEach(user => { %>
+                <li>
+                    <strong>ID:</strong><%= user.id %><br>
+                    <strong>Name:</strong> <%= user.firstName %> <%= user.lastName %><br>
+                    <strong>Email:</strong> <%= user.email %><br>
+                    <% if (user.bio) { %>
+                        <strong>Bio:</strong> <%= user.bio %><br>
+                    <% } %>
+                    <a href="/<%= user.id %>/update">Update</a>
+                </li>
+            <% }); %>
+        </ul>
+    <% } %>
+    
+    <hr>
+    <a href="/">Back to home</a>
+    <a href="/search">New search</a>
+</body>
+</html>
